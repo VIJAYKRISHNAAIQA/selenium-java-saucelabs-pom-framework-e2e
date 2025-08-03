@@ -1,21 +1,17 @@
 package tests;
 
+import base.BaseTest;
 import org.testng.annotations.Test;
-import pages.LoginPage;
-import utils.DriverFactory;
-import org.openqa.selenium.WebDriver;
+import pageFunctions.LoginFunc;
+import utils.RetryListener;
+import utils.TestDataUtil;
 
-public class LoginTest {
-    @Test
+public class LoginTest extends BaseTest {
+    @Test(retryAnalyzer = RetryListener.class)
     public void loginTest() throws Exception {
-        WebDriver driver = DriverFactory.getDriver();
-        driver.get("https://www.saucedemo.com");
-
-        LoginPage loginPage = new LoginPage(driver);
-        loginPage.login("standard_user", "secret_sauce");
+        LoginFunc loginFunc = new LoginFunc(driver);
+        loginFunc.login(TestDataUtil.getData("valid.username"), TestDataUtil.getData("valid.password"));
 
         // Add assertion here
-
-        driver.quit();
     }
 }

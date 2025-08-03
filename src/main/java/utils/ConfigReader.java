@@ -5,9 +5,9 @@ import java.io.IOException;
 import java.util.Properties;
 
 public class ConfigReader {
-    private Properties properties;
+    private static Properties properties;
 
-    public ConfigReader() {
+    static {
         properties = new Properties();
         try {
             FileInputStream ip = new FileInputStream("resources/config.properties");
@@ -17,7 +17,7 @@ public class ConfigReader {
         }
     }
 
-    public String getProperty(String key) {
+    public static String getProperty(String key) {
         return properties.getProperty(key);
     }
 }
